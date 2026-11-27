@@ -5,16 +5,16 @@
 
 void sortRows(int matrix[M][N]) {
   for (int row = 0; row < M; row++) {
-    for (int i = 1; i < N; i++) {
+    for (int i = N - 2; i >= 0; i--) {
       int keyElement = matrix[row][i];
-      int leftElement = i - 1;
+      int rightElement = i + 1;
 
-      while (leftElement >= 0 && matrix[row][leftElement] < keyElement) {
-        matrix[row][leftElement + 1] = matrix[row][leftElement];
-        leftElement--;
+      while (rightElement < N && matrix[row][rightElement] > keyElement) {
+        matrix[row][rightElement - 1] = matrix[row][rightElement];
+        rightElement++;
       }
 
-      matrix[row][leftElement + 1] = keyElement;
+      matrix[row][rightElement - 1] = keyElement;
     }
   }
 }
